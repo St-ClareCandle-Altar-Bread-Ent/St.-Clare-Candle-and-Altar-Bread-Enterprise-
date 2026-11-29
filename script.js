@@ -11,8 +11,13 @@
    5. WhatsApp Toast
    6. Gallery Lightbox + Filters
    7. Auto WhatsApp (Contact page)
+   8. Language Selector
+   9. Liturgical Calendar — Week of Ordinary Time (auto-updating)
    ============================================================ */
 
+/* ============================================================
+   1. AUTO BANNER ROTATION
+   ============================================================ */
 (function () {
   'use strict';
 
@@ -58,6 +63,10 @@
   }
 })();
 
+/* ============================================================
+   2. CHRIST THE KING — ROSE PETAL RAIN
+   ONLY on 22 November 2026 (00:00 → 23:59:59)
+   ============================================================ */
 (function () {
   'use strict';
 
@@ -131,6 +140,9 @@
   }
 })();
 
+/* ============================================================
+   3. NAVIGATION TOGGLE (mobile menu)
+   ============================================================ */
 (function () {
   'use strict';
 
@@ -161,6 +173,9 @@
   }
 })();
 
+/* ============================================================
+   4. REVEAL ON SCROLL
+   ============================================================ */
 (function () {
   'use strict';
 
@@ -189,6 +204,9 @@
   }
 })();
 
+/* ============================================================
+   5. WHATSAPP TOAST
+   ============================================================ */
 (function () {
   'use strict';
 
@@ -222,6 +240,9 @@
   }
 })();
 
+/* ============================================================
+   6. GALLERY LIGHTBOX + FILTERS
+   ============================================================ */
 (function () {
   'use strict';
 
@@ -324,11 +345,15 @@
   }
 })();
 
+/* ============================================================
+   7. AUTO WHATSAPP (Contact page only)
+   ============================================================ */
 (function () {
   'use strict';
 
   function initAutoWhatsApp() {
     if (document.body.getAttribute('data-auto-whatsapp') !== 'true') return;
+    // Reserved — intentional no-op for now
   }
 
   if (document.readyState === 'loading') {
@@ -338,8 +363,12 @@
   }
 })();
 
+/* ============================================================
+   8. LANGUAGE SELECTOR
+   ============================================================ */
 (function () {
   'use strict';
+
   function initLang() {
     var btn  = document.querySelector('.lang-btn');
     var menu = document.getElementById('langMenu');
@@ -353,77 +382,104 @@
     document.addEventListener('click', function () {
       menu.classList.remove('open');
     });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') menu.classList.remove('open');
+    });
   }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initLang);
   } else {
     initLang();
   }
 })();
+
 /* ============================================================
-   10. AUTO-MOVE PAST EVENT CARDS (News page)
-   At midnight on the day after the event, the Christ the King
-   card is moved from #upcomingGrid to #pastGrid automatically.
-   Runs on load, and again at midnight if the tab is left open.
+   9. LITURGICAL CALENDAR — WEEK OF ORDINARY TIME (AUTO)
+   Computes the correct week of Ordinary Time from today's date.
+   Post-Pentecost week is counted BACKWARDS from Christ the King
+   (always week 34), which is stable every year.
+
+   Also updates the Sunday cycle (Year A / B / C).
+   Writes to #weekNumber and #yearCycle (if present).
    ============================================================ */
 (function () {
   'use strict';
 
-  function movePastEvents() {
-    var ctkCard = document.getElementById('ctkCard');
-    if (!ctkCard) return; // not on News page
+  var weekEl = document.getElementById('weekNumber');
+  if (!weekEl) return;
 
-    var endAttr = ctkCard.getAttribute('data-event-end');
-    if (!endAttr) return;
-
-    var endDate = new Date(endAttr);
-    var now = new Date();
-    if (now <= endDate) return; // event hasn't ended yet
-
-    var pastGrid = document.getElementById('pastGrid');
-    var upcomingGrid = document.getElementById('upcomingGrid');
-    if (!pastGrid || !upcomingGrid) return;
-
-    // Move the card to the top of the Past Events grid
-    if (pastGrid.firstChild) {
-      pastGrid.insertBefore(ctkCard, pastGrid.firstChild);
-    } else {
-      pastGrid.appendChild(ctkCard);
-    }
-
-    // Update the date label to past tense
-    var dateLabel = document.getElementById('ctkDateLabel');
-    if (dateLabel) {
-      dateLabel.textContent = '👑 Sunday, 22 November 2026 · Celebrated';
-    }
-
-    // Update the body text to past tense if still future-tense
-    var ctkBody = document.getElementById('ctkBody');
-    if (ctkBody) {
-      var html = ctkBody.innerHTML;
-      html = html.replace(/will celebrate/g, 'celebrated');
-      html = html.replace(/will be exposed/g, 'was exposed');
-      html = html.replace(/invite the faithful/g, 'invited the faithful');
-      html = html.replace(/Please mark your calendars and join us for this day of grace\. All are welcome\./g, 'Thanks be to God for a day of grace. All were welcome, and all were blessed.');
-      ctkBody.innerHTML = html;
-    }
+  function ordinal(n) {
+    var s = ['th', 'st', 'nd', 'rd'];
+    var v = n % 100;
+    return n + (s[(v - 20) % 10] || s[v] || s[0]);
   }
 
-  // Run on load
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', movePastEvents);
-  } else {
-    movePastEvents();
+  function addDays(d, n) {
+    var x = new Date(d.getTime());
+    x.setDate(x.getDate() + n);
+    return x;
   }
 
-  // Also schedule a check at midnight (if the page is left open overnight)
-  function scheduleMidnightMove() {
-    var now = new Date();
-    var nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 5);
-    setTimeout(function () {
-      movePastEvents();
-      scheduleMidnightMove();
-    }, nextMidnight - now);
+  function easter(year) {
+    var a = year % 19, b = Math.floor(year / 100), c = year % 100;
+    var d = Math.floor(b / 4), e = b % 4;
+    var f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+    var h = (19 * a + b - d - g + 15) % 30;
+    var i = Math.floor(c / 4), k = c % 4;
+    var l = (32 + 2 * e + 2 * i - h - k) % 7;
+    var m = Math.floor((a + 11 * h + 22 * l) / 451);
+    var month = Math.floor((h + l - 7 * m + 114) / 31);
+    var day   = ((h + l - 7 * m + 114) % 31) + 1;
+    return new Date(year, month - 1, day);
   }
-  scheduleMidnightMove();
+
+  function advent1(year) {
+    var xmas = new Date(year, 11, 25);
+    var sundayBeforeXmas = addDays(xmas, -xmas.getDay());
+    return addDays(sundayBeforeXmas, -21);
+  }
+
+  var today = new Date();
+  var y = today.getFullYear();
+
+  var ly = (today >= advent1(y)) ? y + 1 : y;
+
+  var easterDate  = easter(ly);
+  var ashWed      = addDays(easterDate, -46);
+  var pentecost   = addDays(easterDate, 49);
+  var ctk         = addDays(advent1(ly), -7);
+
+  var week = null;
+
+  if (today < ashWed) {
+    var epiphany = new Date(ly - 1, 0, 6);
+    var baptism  = addDays(epiphany, (7 - epiphany.getDay()) % 7 || 7);
+    var count = 0, cur = new Date(baptism.getTime());
+    while (cur <= today) {
+      if (cur.getDay() === 0) count++;
+      cur = addDays(cur, 1);
+    }
+    week = Math.min(Math.max(count, 1), 8);
+  } else if (today > pentecost) {
+    var lastSunday = addDays(today, -today.getDay());
+    var weeksBack  = Math.round((ctk - lastSunday) / (7 * 86400000));
+    week = 34 - weeksBack;
+    week = Math.min(Math.max(week, 2), 34);
+  }
+
+  if (week !== null) {
+    weekEl.textContent = ordinal(week);
+    var cycleEl = document.getElementById('yearCycle');
+    if (cycleEl) {
+      var r = ly % 3;
+      cycleEl.textContent = r === 0 ? 'A' : (r === 1 ? 'B' : 'C');
+    }
+  }
 })();
+
+/* ============================================================
+   END OF SCRIPT.JS
+   © 2026 St. Clare Candle and Altar Bread Enterprise.
+   ============================================================ */
