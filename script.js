@@ -4,7 +4,7 @@
    All Rights Reserved. Ijebu-Ode, Ogun State, Nigeria.
 
    CONTENTS
-   1. Auto Banner Rotation
+   1. Banner — Homily / Word for Your Soul (static)
    2. Christ the King — Rose Petal Rain (ONLY 22 Nov 2026)
    3. Navigation Toggle
    4. Reveal on Scroll
@@ -16,7 +16,8 @@
    ============================================================ */
 
 /* ============================================================
-   1. AUTO BANNER ROTATION
+   1. BANNER — HOMILY / WORD FOR YOUR SOUL (STATIC)
+   Always shows the Advent Homily banner. Links to AdventHomily.html.
    ============================================================ */
 (function () {
   'use strict';
@@ -27,33 +28,13 @@
     var link   = document.getElementById('professionReadMore');
     if (!banner || !msg) return;
 
-    var now = new Date();
-
-    var professionEnd   = new Date('2026-10-24T23:59:59');
-    var christKingStart = new Date('2026-10-25T00:00:00');
-    var christKingEnd   = new Date('2026-11-22T23:59:59');
-
-    if (now >= christKingStart && now <= christKingEnd) {
-      msg.innerHTML = '👑 Solemnity of Christ the King · Sunday, 22 November 2026 · Adoration at St. Clare Monastery Nigeria · All are welcome.';
-      if (link) {
-        link.textContent = '👑 See Details';
-        link.href = 'News.html';
-        link.style.display = 'inline-block';
-      }
-      banner.classList.add('celebration');
-      return;
-    }
-
-    if (now <= professionEnd) {
-      return;
-    }
-
-    msg.innerHTML = '✦ Thank you for celebrating with us · St. Clare Monastery Nigeria ✦';
+    msg.innerHTML = 'Here is a reflection for your soul on today\'s reading. The King is coming. Stay awake.';
     if (link) {
-      link.textContent = '📰 View News';
-      link.href = 'News.html';
+      link.textContent = '📖 Read the Homily';
+      link.href = 'AdventHomily.html';
       link.style.display = 'inline-block';
     }
+    banner.classList.add('celebration');
   }
 
   if (document.readyState === 'loading') {
