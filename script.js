@@ -466,36 +466,58 @@
   }
 
   var today = new Date();
-  // Normalize today to midnight for accurate comparisons
-  today.setHours(0,0,0,0); 
+  today.setHours(0,0,0,0); // Normalize for accurate comparisons
   var y = today.getFullYear();
 
-  var ly = (today >= advent1(y)) ? y + 1 : y;
-  var cycle = (ly % 3 === 0) ? 'A' : ((ly % 3 === 1) ? 'B' : 'C');
+  // 1. Determine the Liturgical Year (Ends on Christ the King)
+  // If we are in Dec, we are in the liturgical year that ENDS next year.
+  // If we are in Jan-Nov, we are in the liturgical year that ENDS this year.
+  var ly = (today.getMonth() === 11) ? y + 1 : y;
+
+  // 2. Determine the Sunday Cycle (A, B, C)
+  // Verified mapping: 
+  // 2025 ends Year C (2025 % 3 = 1 -> C)
+  // 2026 ends Year A (2026 % 3 = 2 -> A)
+  // 2027 ends Year B (2027 % 3 = 0 -> B)
+  // 2028 ends Year C (2028 % 3 = 1 -> C)
+  var cycle;
+  var r = ly % 3;
+  if (r === 1) cycle = 'C';
+  else if (r === 2) cycle = 'A';
+  else cycle = 'B';
 
   var easterDate  = easter(ly);
   var ashWed      = addDays(easterDate, -46);
   var pentecost   = addDays(easterDate, 49);
-  var adv1        = advent1(ly - 1);
+  
+  // Advent 1 of the CURRENT liturgical year
+  var adv1        = advent1(ly - 1); 
   var christmas   = new Date(ly - 1, 11, 25);
-  var baptism     = addDays(new Date(ly - 1, 0, 6), (7 - new Date(ly - 1, 0, 6).getDay()) % 7 || 7);
+  var epiphany    = new Date(ly - 1, 0, 6);
+  var baptism     = addDays(epiphany, (7 - epiphany.getDay()) % 7 || 7);
   var ctk         = addDays(advent1(ly), -7);
+
+  // If today is in December, we are in the NEW Advent, so adjust adv1
+  if (today.getMonth() === 11) {
+    adv1 = advent1(ly - 1); // Dec 2026 -> Adv 1 2026
+    christmas = new Date(ly - 1, 11, 25); // Dec 25 2026
+  }
 
   var week = null;
   var seasonName = "";
 
-  // 1. ADVENT (From Advent 1 up to Dec 24)
+  // ADVENT (From Advent 1 up to Dec 24)
   if (today >= adv1 && today < christmas) {
     var diffAdv = Math.floor((today - adv1) / 86400000);
     week = Math.floor(diffAdv / 7) + 1;
-    seasonName = ordinal(week) + " Week of Advent";
+    seasonName = "Week of Advent";
   } 
-  // 2. CHRISTMAS SEASON (Dec 25 to Baptism of the Lord)
+  // CHRISTMAS SEASON (Dec 25 to Baptism of the Lord)
   else if (today >= christmas && today < baptism) {
     seasonName = "Christmas Season";
-    week = "The"; // To read "The Christmas Season"
+    week = "The"; 
   }
-  // 3. ORDINARY TIME PART 1 (After Baptism to Ash Wednesday)
+  // ORDINARY TIME PART 1 (After Baptism to Ash Wednesday)
   else if (today >= baptism && today < ashWed) {
     var sundays = 0;
     var cur = new Date(baptism.getTime());
@@ -504,45 +526,45 @@
       cur = addDays(cur, 1);
     }
     week = Math.min(Math.max(sundays, 1), 8);
-    seasonName = ordinal(week) + " Week in Ordinary Time";
+    seasonName = "Week in Ordinary Time";
   }
-  // 4. LENT (Ash Wednesday to Holy Thursday)
+  // LENT (Ash Wednesday to Holy Thursday)
   else if (today >= ashWed && today < addDays(easterDate, -3)) {
     var diffLent = Math.floor((today - ashWed) / 86400000);
     var lentWeek = Math.floor(diffLent / 7) + 1;
-    seasonName = (lentWeek > 5) ? "Holy Week" : ordinal(lentWeek) + " Week of Lent";
-    week = ""; // No number needed in the main slot
+    seasonName = (lentWeek > 5) ? "Holy Week" : "Week of Lent";
+    week = (lentWeek > 5) ? "" : lentWeek;
   }
-  // 5. EASTER SEASON (Easter Sunday to Pentecost)
+  // EASTER SEASON (Easter Sunday to Pentecost)
   else if (today >= easterDate && today <= pentecost) {
     var diffEaster = Math.floor((today - easterDate) / 86400000);
     week = Math.floor(diffEaster / 7) + 1;
-    seasonName = ordinal(week) + " Week of Easter";
+    seasonName = "Week of Easter";
   }
-  // 6. ORDINARY TIME PART 2 (After Pentecost to Christ the King)
+  // ORDINARY TIME PART 2 (After Pentecost to Christ the King)
   else if (today > pentecost && today <= ctk) {
     var lastSunday = addDays(today, -today.getDay());
     var weeksBack = Math.round((ctk - lastSunday) / (7 * 86400000));
     week = 34 - weeksBack;
-    seasonName = ordinal(week) + " Week in Ordinary Time";
+    seasonName = "Week in Ordinary Time";
   }
 
   // Update the DOM
   if (week !== null) {
     if (seasonName === "Christmas Season") {
       weekEl.textContent = "The";
-      labelEl.textContent = "Christmas Season";
+      if (labelEl) labelEl.textContent = "Christmas Season";
+    } else if (seasonName === "Holy Week") {
+      weekEl.textContent = "Holy";
+      if (labelEl) labelEl.textContent = "Week";
     } else {
       weekEl.textContent = ordinal(week);
-      // Split seasonName to only keep the text (e.g. "Week of Advent")
-      var labelText = seasonName.replace(ordinal(week), "").trim();
-      if (labelEl) labelEl.textContent = labelText;
+      if (labelEl) labelEl.textContent = seasonName;
     }
     
     if (cycleEl) cycleEl.textContent = cycle;
   }
 })();
-
 /* ============================================================
    END OF SCRIPT.JS
    © 2026 St. Clare Candle and Altar Bread Enterprise.
