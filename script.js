@@ -5,6 +5,7 @@
 
    CONTENTS
    1. Banner — Homily / Word for Your Soul (static)
+   1b. Homily Link — Auto-rotate to the current Sunday's homily
    2. Christ the King — Rose Petal Rain (ONLY 22 Nov 2026)
    3. Navigation Toggle
    4. Reveal on Scroll
@@ -17,7 +18,8 @@
 
 /* ============================================================
    1. BANNER — HOMILY / WORD FOR YOUR SOUL (STATIC)
-   Always shows the Advent Homily banner. Links to AdventHomily.html.
+   Always shows the Advent Homily banner. The link is set by
+   Section 1b below.
    ============================================================ */
 (function () {
   'use strict';
@@ -31,8 +33,8 @@
     msg.innerHTML = 'Here is a reflection for your soul on today\'s reading. The King is coming. Stay awake.';
     if (link) {
       link.textContent = '📖 Read the Homily';
-      link.href = 'AdventHomily.html';
       link.style.display = 'inline-block';
+      // Note: href is set by Section 1b (updateHomilyLink)
     }
     banner.classList.add('celebration');
   }
@@ -43,9 +45,11 @@
     applyBanner();
   }
 })();
+
 /* ============================================================
    1b. HOMILY LINK — Auto-rotate to the current Sunday's homily
    Updates the banner link on every page load based on today's date.
+   Add new entries to the `schedule` array as the year unfolds.
    ============================================================ */
 (function () {
   'use strict';
@@ -55,16 +59,16 @@
     if (!link) return;
 
     var now = new Date();
+    var today = now.getFullYear() + '-' +
+                String(now.getMonth() + 1).padStart(2, '0') + '-' +
+                String(now.getDate()).padStart(2, '0');
 
-    // Homily schedule (add new entries here as the year unfolds)
     var schedule = [
       { start: '2026-11-29', end: '2026-12-05', file: 'AdventHomily.html',  title: 'First Sunday of Advent' },
       { start: '2026-12-06', end: '2026-12-12', file: 'AdventHomily2.html', title: 'Second Sunday of Advent' },
       { start: '2026-12-13', end: '2026-12-19', file: 'AdventHomily3.html', title: 'Third Sunday of Advent' },
       { start: '2026-12-20', end: '2026-12-26', file: 'AdventHomily4.html', title: 'Fourth Sunday of Advent' }
     ];
-
-    var today = now.toISOString().slice(0, 10); // YYYY-MM-DD
 
     for (var i = 0; i < schedule.length; i++) {
       if (today >= schedule[i].start && today <= schedule[i].end) {
@@ -73,7 +77,7 @@
       }
     }
 
-    // Fallback: if no date matches, point to the Homilies catalogue
+    // Fallback — after the last scheduled homily, link to the catalogue
     link.href = 'Homilies.html';
   }
 
