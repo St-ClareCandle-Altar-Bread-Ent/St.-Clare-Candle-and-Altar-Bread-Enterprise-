@@ -421,18 +421,17 @@
 })();
 
 /* ============================================================
-   9. LITURGICAL CALENDAR — WEEK OF ORDINARY TIME (AUTO)
-   Computes the correct week of Ordinary Time from today's date.
-   Post-Pentecost week is counted BACKWARDS from Christ the King
-   (always week 34), which is stable every year.
-
-   Also updates the Sunday cycle (Year A / B / C).
-   Writes to #weekNumber and #yearCycle (if present).
+   9. LITURGICAL CALENDAR — FULL YEAR AUTO-UPDATE
+   Handles Advent, Christmas, Ordinary Time, Lent, and Easter.
+   Updates #weekNumber, #seasonLabel, and #yearCycle.
    ============================================================ */
 (function () {
   'use strict';
 
   var weekEl = document.getElementById('weekNumber');
+  var labelEl = document.getElementById('seasonLabel');
+  var cycleEl = document.getElementById('yearCycle');
+  
   if (!weekEl) return;
 
   function ordinal(n) {
@@ -467,40 +466,80 @@
   }
 
   var today = new Date();
+  // Normalize today to midnight for accurate comparisons
+  today.setHours(0,0,0,0); 
   var y = today.getFullYear();
 
   var ly = (today >= advent1(y)) ? y + 1 : y;
+  var cycle = (ly % 3 === 0) ? 'A' : ((ly % 3 === 1) ? 'B' : 'C');
 
   var easterDate  = easter(ly);
   var ashWed      = addDays(easterDate, -46);
   var pentecost   = addDays(easterDate, 49);
+  var adv1        = advent1(ly - 1);
+  var christmas   = new Date(ly - 1, 11, 25);
+  var baptism     = addDays(new Date(ly - 1, 0, 6), (7 - new Date(ly - 1, 0, 6).getDay()) % 7 || 7);
   var ctk         = addDays(advent1(ly), -7);
 
   var week = null;
+  var seasonName = "";
 
-  if (today < ashWed) {
-    var epiphany = new Date(ly - 1, 0, 6);
-    var baptism  = addDays(epiphany, (7 - epiphany.getDay()) % 7 || 7);
-    var count = 0, cur = new Date(baptism.getTime());
+  // 1. ADVENT (From Advent 1 up to Dec 24)
+  if (today >= adv1 && today < christmas) {
+    var diffAdv = Math.floor((today - adv1) / 86400000);
+    week = Math.floor(diffAdv / 7) + 1;
+    seasonName = ordinal(week) + " Week of Advent";
+  } 
+  // 2. CHRISTMAS SEASON (Dec 25 to Baptism of the Lord)
+  else if (today >= christmas && today < baptism) {
+    seasonName = "Christmas Season";
+    week = "The"; // To read "The Christmas Season"
+  }
+  // 3. ORDINARY TIME PART 1 (After Baptism to Ash Wednesday)
+  else if (today >= baptism && today < ashWed) {
+    var sundays = 0;
+    var cur = new Date(baptism.getTime());
     while (cur <= today) {
-      if (cur.getDay() === 0) count++;
+      if (cur.getDay() === 0) sundays++;
       cur = addDays(cur, 1);
     }
-    week = Math.min(Math.max(count, 1), 8);
-  } else if (today > pentecost) {
+    week = Math.min(Math.max(sundays, 1), 8);
+    seasonName = ordinal(week) + " Week in Ordinary Time";
+  }
+  // 4. LENT (Ash Wednesday to Holy Thursday)
+  else if (today >= ashWed && today < addDays(easterDate, -3)) {
+    var diffLent = Math.floor((today - ashWed) / 86400000);
+    var lentWeek = Math.floor(diffLent / 7) + 1;
+    seasonName = (lentWeek > 5) ? "Holy Week" : ordinal(lentWeek) + " Week of Lent";
+    week = ""; // No number needed in the main slot
+  }
+  // 5. EASTER SEASON (Easter Sunday to Pentecost)
+  else if (today >= easterDate && today <= pentecost) {
+    var diffEaster = Math.floor((today - easterDate) / 86400000);
+    week = Math.floor(diffEaster / 7) + 1;
+    seasonName = ordinal(week) + " Week of Easter";
+  }
+  // 6. ORDINARY TIME PART 2 (After Pentecost to Christ the King)
+  else if (today > pentecost && today <= ctk) {
     var lastSunday = addDays(today, -today.getDay());
-    var weeksBack  = Math.round((ctk - lastSunday) / (7 * 86400000));
+    var weeksBack = Math.round((ctk - lastSunday) / (7 * 86400000));
     week = 34 - weeksBack;
-    week = Math.min(Math.max(week, 2), 34);
+    seasonName = ordinal(week) + " Week in Ordinary Time";
   }
 
+  // Update the DOM
   if (week !== null) {
-    weekEl.textContent = ordinal(week);
-    var cycleEl = document.getElementById('yearCycle');
-    if (cycleEl) {
-      var r = ly % 3;
-      cycleEl.textContent = r === 0 ? 'A' : (r === 1 ? 'B' : 'C');
+    if (seasonName === "Christmas Season") {
+      weekEl.textContent = "The";
+      labelEl.textContent = "Christmas Season";
+    } else {
+      weekEl.textContent = ordinal(week);
+      // Split seasonName to only keep the text (e.g. "Week of Advent")
+      var labelText = seasonName.replace(ordinal(week), "").trim();
+      if (labelEl) labelEl.textContent = labelText;
     }
+    
+    if (cycleEl) cycleEl.textContent = cycle;
   }
 })();
 
