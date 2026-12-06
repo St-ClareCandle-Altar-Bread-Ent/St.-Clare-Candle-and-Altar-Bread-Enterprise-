@@ -43,6 +43,46 @@
     applyBanner();
   }
 })();
+/* ============================================================
+   1b. HOMILY LINK — Auto-rotate to the current Sunday's homily
+   Updates the banner link on every page load based on today's date.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  function updateHomilyLink() {
+    var link = document.getElementById('professionReadMore');
+    if (!link) return;
+
+    var now = new Date();
+
+    // Homily schedule (add new entries here as the year unfolds)
+    var schedule = [
+      { start: '2026-11-29', end: '2026-12-05', file: 'AdventHomily.html',  title: 'First Sunday of Advent' },
+      { start: '2026-12-06', end: '2026-12-12', file: 'AdventHomily2.html', title: 'Second Sunday of Advent' },
+      { start: '2026-12-13', end: '2026-12-19', file: 'AdventHomily3.html', title: 'Third Sunday of Advent' },
+      { start: '2026-12-20', end: '2026-12-26', file: 'AdventHomily4.html', title: 'Fourth Sunday of Advent' }
+    ];
+
+    var today = now.toISOString().slice(0, 10); // YYYY-MM-DD
+
+    for (var i = 0; i < schedule.length; i++) {
+      if (today >= schedule[i].start && today <= schedule[i].end) {
+        link.href = schedule[i].file;
+        return;
+      }
+    }
+
+    // Fallback: if no date matches, point to the Homilies catalogue
+    link.href = 'Homilies.html';
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateHomilyLink);
+  } else {
+    updateHomilyLink();
+  }
+})();
 
 /* ============================================================
    2. CHRIST THE KING — ROSE PETAL RAIN
