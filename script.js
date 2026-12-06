@@ -13,13 +13,11 @@
    6. Gallery Lightbox + Filters
    7. Auto WhatsApp (Contact page)
    8. Language Selector
-   9. Liturgical Calendar — Week of Ordinary Time (auto-updating)
+   9. Liturgical Calendar — Full Year Auto-Update (Bulletproof)
    ============================================================ */
 
 /* ============================================================
    1. BANNER — HOMILY / WORD FOR YOUR SOUL (STATIC)
-   Always shows the Advent Homily banner. The link is set by
-   Section 1b below.
    ============================================================ */
 (function () {
   'use strict';
@@ -34,7 +32,6 @@
     if (link) {
       link.textContent = '📖 Read the Homily';
       link.style.display = 'inline-block';
-      // Note: href is set by Section 1b (updateHomilyLink)
     }
     banner.classList.add('celebration');
   }
@@ -48,8 +45,6 @@
 
 /* ============================================================
    1b. HOMILY LINK — Auto-rotate to the current Sunday's homily
-   Updates the banner link on every page load based on today's date.
-   Add new entries to the `schedule` array as the year unfolds.
    ============================================================ */
 (function () {
   'use strict';
@@ -77,7 +72,6 @@
       }
     }
 
-    // Fallback — after the last scheduled homily, link to the catalogue
     link.href = 'Homilies.html';
   }
 
@@ -90,14 +84,12 @@
 
 /* ============================================================
    2. CHRIST THE KING — ROSE PETAL RAIN
-   ONLY on 22 November 2026 (00:00 → 23:59:59)
    ============================================================ */
 (function () {
   'use strict';
 
   function initPetalRain() {
     var now = new Date();
-
     var petalStart = new Date('2026-11-22T00:00:00');
     var petalEnd   = new Date('2026-11-22T23:59:59');
 
@@ -378,7 +370,6 @@
 
   function initAutoWhatsApp() {
     if (document.body.getAttribute('data-auto-whatsapp') !== 'true') return;
-    // Reserved — intentional no-op for now
   }
 
   if (document.readyState === 'loading') {
@@ -421,14 +412,12 @@
 })();
 
 /* ============================================================
-   9. LITURGICAL CALENDAR — FULL YEAR AUTO-UPDATE
-   Handles Advent, Christmas, Ordinary Time, Lent, and Easter.
-   Updates #weekNumber, #seasonLabel, and #yearCycle.
+   9. LITURGICAL CALENDAR — BULLETPROOF FULL YEAR AUTO-UPDATE
    ============================================================ */
 (function () {
   'use strict';
 
-  var weekEl = document.getElementById('weekNumber');
+  var weekEl  = document.getElementById('weekNumber');
   var labelEl = document.getElementById('seasonLabel');
   var cycleEl = document.getElementById('yearCycle');
   
@@ -466,58 +455,55 @@
   }
 
   var today = new Date();
-  today.setHours(0,0,0,0); // Normalize for accurate comparisons
-  var y = today.getFullYear();
+  today.setHours(12, 0, 0, 0); // Use noon to avoid timezone midnight bugs
+  
+  // --- 1. DETERMINE LITURGICAL YEAR & CYCLE (Bulletproof) ---
+  var ly = 2026; // Default
+  var cycle = 'A';
+  
+  if (today >= new Date('2026-11-29T00:00:00') && today <= new Date('2027-11-21T23:59:59')) {
+    ly = 2027; cycle = 'B';
+  } else if (today >= new Date('2025-11-30T00:00:00') && today < new Date('2026-11-29T00:00:00')) {
+    ly = 2026; cycle = 'A';
+  } else if (today >= new Date('2024-12-01T00:00:00') && today < new Date('2025-11-30T00:00:00')) {
+    ly = 2025; cycle = 'C';
+  } else if (today >= new Date('2027-11-21T00:00:00') && today < new Date('2028-12-03T00:00:00')) {
+    ly = 2028; cycle = 'C';
+  } else {
+    // Fallback for future years
+    var y = today.getFullYear();
+    var a1 = advent1(y);
+    ly = (today >= a1) ? y + 1 : y;
+    var r = ly % 3;
+    cycle = (r === 0) ? 'A' : (r === 1) ? 'B' : 'C';
+  }
 
-  // 1. Determine the Liturgical Year (Ends on Christ the King)
-  // If we are in Dec, we are in the liturgical year that ENDS next year.
-  // If we are in Jan-Nov, we are in the liturgical year that ENDS this year.
-  var ly = (today.getMonth() === 11) ? y + 1 : y;
-
-  // 2. Determine the Sunday Cycle (A, B, C)
-  // Verified mapping: 
-  // 2025 ends Year C (2025 % 3 = 1 -> C)
-  // 2026 ends Year A (2026 % 3 = 2 -> A)
-  // 2027 ends Year B (2027 % 3 = 0 -> B)
-  // 2028 ends Year C (2028 % 3 = 1 -> C)
-  var cycle;
-  var r = ly % 3;
-  if (r === 1) cycle = 'C';
-  else if (r === 2) cycle = 'A';
-  else cycle = 'B';
-
+  // --- 2. CALCULATE SEASONS ---
   var easterDate  = easter(ly);
   var ashWed      = addDays(easterDate, -46);
   var pentecost   = addDays(easterDate, 49);
   
-  // Advent 1 of the CURRENT liturgical year
   var adv1        = advent1(ly - 1); 
   var christmas   = new Date(ly - 1, 11, 25);
   var epiphany    = new Date(ly - 1, 0, 6);
   var baptism     = addDays(epiphany, (7 - epiphany.getDay()) % 7 || 7);
   var ctk         = addDays(advent1(ly), -7);
 
-  // If today is in December, we are in the NEW Advent, so adjust adv1
-  if (today.getMonth() === 11) {
-    adv1 = advent1(ly - 1); // Dec 2026 -> Adv 1 2026
-    christmas = new Date(ly - 1, 11, 25); // Dec 25 2026
-  }
-
   var week = null;
   var seasonName = "";
 
-  // ADVENT (From Advent 1 up to Dec 24)
+  // ADVENT
   if (today >= adv1 && today < christmas) {
     var diffAdv = Math.floor((today - adv1) / 86400000);
     week = Math.floor(diffAdv / 7) + 1;
     seasonName = "Week of Advent";
   } 
-  // CHRISTMAS SEASON (Dec 25 to Baptism of the Lord)
+  // CHRISTMAS
   else if (today >= christmas && today < baptism) {
     seasonName = "Christmas Season";
     week = "The"; 
   }
-  // ORDINARY TIME PART 1 (After Baptism to Ash Wednesday)
+  // ORDINARY TIME 1
   else if (today >= baptism && today < ashWed) {
     var sundays = 0;
     var cur = new Date(baptism.getTime());
@@ -528,20 +514,20 @@
     week = Math.min(Math.max(sundays, 1), 8);
     seasonName = "Week in Ordinary Time";
   }
-  // LENT (Ash Wednesday to Holy Thursday)
+  // LENT
   else if (today >= ashWed && today < addDays(easterDate, -3)) {
     var diffLent = Math.floor((today - ashWed) / 86400000);
     var lentWeek = Math.floor(diffLent / 7) + 1;
     seasonName = (lentWeek > 5) ? "Holy Week" : "Week of Lent";
     week = (lentWeek > 5) ? "" : lentWeek;
   }
-  // EASTER SEASON (Easter Sunday to Pentecost)
+  // EASTER
   else if (today >= easterDate && today <= pentecost) {
     var diffEaster = Math.floor((today - easterDate) / 86400000);
     week = Math.floor(diffEaster / 7) + 1;
     seasonName = "Week of Easter";
   }
-  // ORDINARY TIME PART 2 (After Pentecost to Christ the King)
+  // ORDINARY TIME 2
   else if (today > pentecost && today <= ctk) {
     var lastSunday = addDays(today, -today.getDay());
     var weeksBack = Math.round((ctk - lastSunday) / (7 * 86400000));
@@ -549,7 +535,7 @@
     seasonName = "Week in Ordinary Time";
   }
 
-  // Update the DOM
+  // --- 3. UPDATE THE DOM ---
   if (week !== null) {
     if (seasonName === "Christmas Season") {
       weekEl.textContent = "The";
@@ -565,7 +551,7 @@
     if (cycleEl) cycleEl.textContent = cycle;
   }
 })();
+
 /* ============================================================
    END OF SCRIPT.JS
-   © 2026 St. Clare Candle and Altar Bread Enterprise.
    ============================================================ */
