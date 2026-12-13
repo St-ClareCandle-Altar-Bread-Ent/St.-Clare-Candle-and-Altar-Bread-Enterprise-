@@ -470,7 +470,6 @@
   } else if (today >= new Date('2027-11-21T00:00:00') && today < new Date('2028-12-03T00:00:00')) {
     ly = 2028; cycle = 'C';
   } else {
-    // Fallback for future years
     var y = today.getFullYear();
     var a1 = advent1(y);
     ly = (today >= a1) ? y + 1 : y;
@@ -554,4 +553,5 @@
 
 /* ============================================================
    END OF SCRIPT.JS
+   © 2026 St. Clare Candle and Altar Bread Enterprise.
    ============================================================ */
