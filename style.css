@@ -249,7 +249,7 @@ b, .enterprise-bold {
   display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
   position: relative; z-index: 10; width: 100%; max-width: 820px;
   margin-left: auto; margin-right: auto; padding: 0 16px;
-   }
+}
 /* ============================================================
    HERO · SECTIONS · CARDS · PRODUCTS · FOOTER · PAGE HERO
    ============================================================ */
@@ -584,7 +584,7 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
 }
 
 /* ============================================================
-   ADVENT PANEL — Static (no animations for performance)
+   ADVENT PANEL
    ============================================================ */
 .advent-panel {
   display: none; margin: 0 auto 44px; max-width: 880px;
@@ -749,9 +749,8 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   .feature-caption { font-size: 0.7rem; padding: 12px 16px; }
 }
 /* ============================================================
-   PROFESSION BANNER — Sacred announcement card with aura
+   PROFESSION BANNER
    ============================================================ */
-
 .profession-banner {
   position: relative; z-index: 90;
   margin: 10px 16px 0; border-radius: 999px;
@@ -882,7 +881,7 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
 }
 
 /* ============================================================
-   PASCHAL PANEL — Golden, radiant, reverent
+   PASCHAL PANEL
    ============================================================ */
 .paschal-panel {
   display: none;
@@ -985,11 +984,8 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
 }
 
 /* ============================================================
-   CINEMATIC HERO — Erect portrait, blended with site background
-   Newly Professed Sister Maria Hope Ehizojie
-   Image on top, text below — NO OVERLAP
+   CINEMATIC HERO
    ============================================================ */
-
 .cinematic-hero {
   position: relative;
   width: 100%;
@@ -998,7 +994,6 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   padding: 50px 24px 60px;
   display: block;
 }
-
 .cinematic-hero-link {
   display: flex;
   flex-direction: column;
@@ -1009,7 +1004,6 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   max-width: 100%;
   gap: 32px;
 }
-
 .cinematic-hero-bg {
   position: relative;
   display: block;
@@ -1023,11 +1017,9 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   flex: 0 0 auto;
   transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);
 }
-
 .cinematic-hero-link:hover .cinematic-hero-bg {
   transform: translateY(-4px);
 }
-
 .cinematic-hero-bg img {
   display: block;
   width: 100%;
@@ -1037,7 +1029,6 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   -webkit-mask-image: radial-gradient(ellipse 100% 100% at 50% 50%, #000 72%, transparent 100%);
   mask-image: radial-gradient(ellipse 100% 100% at 50% 50%, #000 72%, transparent 100%);
 }
-
 .cinematic-hero-content {
   position: relative;
   display: block;
@@ -1049,7 +1040,6 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   flex: 0 0 auto;
   z-index: 2;
 }
-
 .cinematic-hero-eyebrow {
   display: inline-block;
   font-family: 'Courier New', monospace;
@@ -1063,7 +1053,6 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   background: rgba(255,255,255,0.7);
   margin-bottom: 20px;
 }
-
 .cinematic-hero-title {
   font-size: clamp(1.7rem, 4vw, 2.9rem);
   color: var(--brown-deep);
@@ -1073,11 +1062,9 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   font-weight: 700;
   letter-spacing: 0.3px;
 }
-
 .cinematic-hero-title::after {
   display: none;
 }
-
 .cinematic-hero-title strong {
   display: block;
   font-weight: 800;
@@ -1085,7 +1072,6 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   margin-top: 6px;
   letter-spacing: 0.5px;
 }
-
 .cinematic-hero-sub {
   max-width: 620px;
   margin: 0 auto 26px;
@@ -1095,7 +1081,6 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   opacity: 0.88;
   font-style: italic;
 }
-
 .cinematic-hero-cta {
   display: inline-block;
   font-family: 'Courier New', monospace;
@@ -1109,7 +1094,6 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   background: rgba(255,255,255,0.75);
   transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
 }
-
 .cinematic-hero-link:hover .cinematic-hero-cta {
   background: var(--brown-deep);
   color: var(--white-pure);
@@ -1117,11 +1101,9 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(107,62,30,0.35);
 }
-
 .cinematic-hero-overlay {
   display: none !important;
 }
-
 @media (max-width: 720px) {
   .cinematic-hero {
     padding: 28px 16px 40px;
@@ -1159,7 +1141,6 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
     padding: 11px 24px;
   }
 }
-
 /* ============================================================
    DARK PAGE — SisterMariaHope.html
    ============================================================ */
@@ -1401,7 +1382,6 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
 
 /* ============================================================
    PHOTO CARDS — Profession page
-   ✅ FIXED: height:220px + object-fit:cover
    ============================================================ */
 .photo-grid {
   display: grid;
@@ -1409,7 +1389,6 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   gap: 24px;
   margin-top: 32px;
 }
-
 .photo-card {
   margin: 0;
   padding: 0;
@@ -1419,12 +1398,10 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   box-shadow: 0 4px 18px rgba(90, 60, 30, 0.08);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
-
 .photo-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 8px 26px rgba(90, 60, 30, 0.14);
 }
-
 .photo-card img {
   width: 100%;
   height: 220px;
@@ -1433,11 +1410,9 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   object-position: center;
   transition: transform 0.4s ease;
 }
-
 .photo-card:hover img {
   transform: scale(1.04);
 }
-
 .photo-card figcaption {
   padding: 16px 20px;
   font-family: 'Courier New', monospace;
@@ -1448,7 +1423,6 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   text-align: center;
   border-top: 1px solid rgba(210, 180, 140, 0.35);
 }
-
 @media (max-width: 600px) {
   .photo-grid {
     grid-template-columns: 1fr;
@@ -1458,6 +1432,7 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
     height: 200px;
   }
 }
+
 /* ============================================================
    CHRIST THE KING — Rose Petal Rain
    ============================================================ */
@@ -1468,7 +1443,6 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   z-index: 86;
   overflow: hidden;
 }
-
 .ctk-petal {
   position: absolute;
   top: -60px;
@@ -1478,13 +1452,11 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   animation-iteration-count: infinite;
   filter: drop-shadow(0 4px 8px rgba(62, 36, 18, 0.25));
 }
-
 .ctk-petal svg {
   display: block;
   width: 100%;
   height: 100%;
 }
-
 @keyframes ctk-fall {
   0% {
     transform: translate3d(0, -60px, 0) rotate(0deg) rotateX(0deg);
@@ -1504,19 +1476,16 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
     opacity: 0;
   }
 }
-
-/* Petal color variants */
 .ctk-petal--red svg path { fill: #C71532; }
 .ctk-petal--red svg path:nth-child(2) { fill: #A30F27; }
 .ctk-petal--red svg path:nth-child(3) { fill: #E02445; }
-
 .ctk-petal--white svg path { fill: #FDFBF7; }
 .ctk-petal--white svg path:nth-child(2) { fill: #F0E8DB; }
 .ctk-petal--white svg path:nth-child(3) { fill: #FFFFFF; }
-
 @media (prefers-reduced-motion: reduce) {
   .ctk-petal-layer { display: none; }
 }
+
 /* ============================================================
    LANGUAGE SELECTOR
    ============================================================ */
@@ -1527,7 +1496,6 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   z-index: 200;
   font-family: 'Georgia', serif;
 }
-
 .lang-btn {
   display: flex;
   align-items: center;
@@ -1544,13 +1512,11 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   box-shadow: var(--shadow-soft);
   transition: all 0.25s ease;
 }
-
 .lang-btn:hover {
   background: var(--white-warm);
   border-color: var(--brown-mid);
   transform: translateY(-2px);
 }
-
 .lang-menu {
   position: absolute;
   top: calc(100% + 6px);
@@ -1566,13 +1532,11 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   transition: all 0.25s ease;
   min-width: 160px;
 }
-
 .lang-menu.open {
   opacity: 1;
   pointer-events: auto;
   transform: translateY(0);
 }
-
 .lang-option {
   display: block;
   padding: 10px 16px;
@@ -1581,17 +1545,14 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   text-decoration: none;
   transition: background 0.2s ease;
 }
-
 .lang-option:hover {
   background: var(--white-warm);
 }
-
 .lang-option.active {
   background: var(--brown-mid);
   color: var(--white-pure);
   pointer-events: none;
 }
-
 @media (max-width: 720px) {
   .lang-switch {
     top: 76px;
@@ -1602,23 +1563,19 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
     font-size: 0.75rem;
   }
 }
-@media (max-width: 720px) {
-  .card[style*="grid-template-columns: 1fr 1fr"] {
-    grid-template-columns: 1fr !important;
-  }
-  .card[style*="grid-template-columns: 1fr 1fr"] > div:first-child {
-    min-height: 220px !important;
-  }
-}
+
 /* ============================================================
-   CHRISTMAS BACKGROUND — DRAMATIC (use for Option B)
+   CHRISTMAS BACKGROUND — xmas.png
+   MUST stay at the very end of this file.
+   Remove this block after Epiphany (6 January) to restore the
+   original cream background.
    ============================================================ */
+html,
 body {
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(244, 196, 48, 0.18), transparent 55%),
-    radial-gradient(circle at 15% 25%, rgba(139, 25, 35, 0.08), transparent 40%),
-    radial-gradient(circle at 85% 85%, rgba(30, 90, 55, 0.08), transparent 45%),
-    linear-gradient(180deg, #FBF5E8 0%, #F7F1E8 100%);
+    linear-gradient(180deg, rgba(251, 245, 232, 0.50), rgba(247, 241, 232, 0.60)),
+    url('xmas.png') no-repeat center center fixed !important;
+  background-size: cover !important;
 }
 
 /* ============================================================
