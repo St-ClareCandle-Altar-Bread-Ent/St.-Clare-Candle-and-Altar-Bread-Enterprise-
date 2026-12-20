@@ -1610,6 +1610,16 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
     min-height: 220px !important;
   }
 }
+/* ============================================================
+   CHRISTMAS BACKGROUND — DRAMATIC (use for Option B)
+   ============================================================ */
+body {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(244, 196, 48, 0.18), transparent 55%),
+    radial-gradient(circle at 15% 25%, rgba(139, 25, 35, 0.08), transparent 40%),
+    radial-gradient(circle at 85% 85%, rgba(30, 90, 55, 0.08), transparent 45%),
+    linear-gradient(180deg, #FBF5E8 0%, #F7F1E8 100%);
+}
 
 /* ============================================================
    END OF STYLESHEET
