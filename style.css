@@ -148,7 +148,6 @@ b, .enterprise-bold {
 .nav-toggle.open span { background: transparent; }
 .nav-toggle.open span::before { transform: translate(-50%, 0) rotate(45deg); }
 .nav-toggle.open span::after  { transform: translate(-50%, 0) rotate(-45deg); }
-
 .btn {
   position: relative;
   display: inline-flex; align-items: center; justify-content: center;
@@ -250,9 +249,6 @@ b, .enterprise-bold {
   position: relative; z-index: 10; width: 100%; max-width: 820px;
   margin-left: auto; margin-right: auto; padding: 0 16px;
 }
-/* ============================================================
-   HERO · SECTIONS · CARDS · PRODUCTS · FOOTER · PAGE HERO
-   ============================================================ */
 
 .hero {
   position: relative; min-height: 90vh; display: grid; place-items: center;
@@ -345,7 +341,6 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   color: var(--brown-mid); text-transform: uppercase; margin-bottom: 16px;
 }
 .product-btn { margin-top: 18px; align-self: flex-start; font-size: 0.85rem; padding: 10px 20px; min-height: 42px; }
-
 .site-footer {
   position: relative;
   background: linear-gradient(180deg, var(--white-warm), var(--brown-darkest));
@@ -456,9 +451,6 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
 }
 
 :focus-visible { outline: 3px solid var(--flame-mid); outline-offset: 4px; border-radius: 6px; }
-/* ============================================================
-   GALLERY — Tabs, grid, lightbox
-   ============================================================ */
 .gallery-tabs {
   display: flex; flex-wrap: wrap; justify-content: center;
   gap: 10px; margin-bottom: 40px;
@@ -528,7 +520,6 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   border-top: 1px solid rgba(210,180,140,0.35);
 }
 
-/* LIGHTBOX */
 .lightbox {
   position: fixed; inset: 0; background: rgba(30, 15, 5, 0.94);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
@@ -583,9 +574,6 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   .lightbox-close { top: 12px; right: 12px; }
 }
 
-/* ============================================================
-   ADVENT PANEL
-   ============================================================ */
 .advent-panel {
   display: none; margin: 0 auto 44px; max-width: 880px;
   border-radius: var(--r-card); overflow: hidden;
@@ -652,10 +640,6 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   .advent-cta .btn { width: 100%; }
   .lw-icon { font-size: 1.5rem; }
 }
-
-/* ============================================================
-   BULK QUOTE
-   ============================================================ */
 .btn-bulk {
   background: linear-gradient(135deg, var(--flame-edge), var(--brown-mid)) !important;
   color: var(--white-pure) !important;
@@ -720,9 +704,6 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
 }
 .card-bulk:hover { border-color: var(--flame-edge); box-shadow: 0 20px 60px rgba(224, 139, 42, 0.28); }
 
-/* ============================================================
-   FEATURE IMAGE
-   ============================================================ */
 .feature-image {
   max-width: 900px; margin: 32px auto 40px; border-radius: var(--r-card);
   overflow: hidden; box-shadow: var(--shadow-mid);
@@ -748,9 +729,7 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   .feature-image img { aspect-ratio: 4/3; }
   .feature-caption { font-size: 0.7rem; padding: 12px 16px; }
 }
-/* ============================================================
-   PROFESSION BANNER
-   ============================================================ */
+
 .profession-banner {
   position: relative; z-index: 90;
   margin: 10px 16px 0; border-radius: 999px;
@@ -879,10 +858,6 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   .profession-read-more { font-size: 0.66rem; padding: 4px 10px; right: 6px; }
   .petal { font-size: 1.2rem; }
 }
-
-/* ============================================================
-   PASCHAL PANEL
-   ============================================================ */
 .paschal-panel {
   display: none;
   margin: 0 auto 44px;
@@ -983,9 +958,6 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   .paschal-star { font-size: 1.4rem; }
 }
 
-/* ============================================================
-   CINEMATIC HERO
-   ============================================================ */
 .cinematic-hero {
   position: relative;
   width: 100%;
@@ -1141,9 +1113,6 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
     padding: 11px 24px;
   }
 }
-/* ============================================================
-   DARK PAGE — SisterMariaHope.html
-   ============================================================ */
 .dark-page {
   background:
     radial-gradient(circle at 15% 10%, rgba(139,90,43,0.15), transparent 45%),
@@ -1269,9 +1238,6 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   .dark-talk { font-size: 1rem; }
 }
 
-/* ============================================================
-   PROFESSION HERO — Homepage
-   ============================================================ */
 .profession-hero {
   background: linear-gradient(180deg, var(--white-warm), var(--white-pure));
   padding: 60px 24px 70px;
@@ -1380,9 +1346,6 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   .profession-hero-short { font-size: 1rem; }
 }
 
-/* ============================================================
-   PHOTO CARDS — Profession page
-   ============================================================ */
 .photo-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -1432,10 +1395,6 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
     height: 200px;
   }
 }
-
-/* ============================================================
-   CHRIST THE KING — Rose Petal Rain
-   ============================================================ */
 .ctk-petal-layer {
   position: fixed;
   inset: 0;
@@ -1486,9 +1445,6 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
   .ctk-petal-layer { display: none; }
 }
 
-/* ============================================================
-   LANGUAGE SELECTOR
-   ============================================================ */
 .lang-switch {
   position: fixed;
   top: 90px;
@@ -1565,16 +1521,20 @@ section { position: relative; padding: 80px 24px; z-index: 2; }
 }
 
 /* ============================================================
-   CHRISTMAS BACKGROUND — xmas.png
-   MUST stay at the very end of this file.
+   CHRISTMAS BACKGROUND — xmas2.png (ACTIVE)
+   MUST stay at the VERY END of this file.
    Remove this block after Epiphany (6 January) to restore the
    original cream background.
    ============================================================ */
 html,
 body {
-  background:
+  background-color: #F7F1E8 !important;
+  background-image:
     linear-gradient(180deg, rgba(251, 245, 232, 0.50), rgba(247, 241, 232, 0.60)),
-    url('xmas2.png') no-repeat center center fixed !important;
+    url('xmas2.png') !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
   background-size: cover !important;
 }
 
